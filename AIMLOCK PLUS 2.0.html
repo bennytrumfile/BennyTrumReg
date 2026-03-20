@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HỖ TRỢ KÉO TÂM - BENNY TRÙM REG</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 20% 30%, #0b0d15, #010101);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle at 70% 40%, rgba(0, 255, 255, 0.08) 0%, transparent 50%);
+            animation: rotateGlow 18s infinite linear;
+            z-index: 0;
+        }
+
+        @keyframes rotateGlow {
+            0% { transform: rotate(0deg) scale(1); opacity: 0.4; }
+            50% { transform: rotate(8deg) scale(1.2); opacity: 0.7; }
+            100% { transform: rotate(0deg) scale(1); opacity: 0.4; }
+        }
+
+        .glass-panel {
+            position: relative;
+            z-index: 10;
+            max-width: 650px;
+            width: 100%;
+            background: rgba(18, 22, 30, 0.7);
+            backdrop-filter: blur(14px) saturate(180%);
+            -webkit-backdrop-filter: blur(14px) saturate(180%);
+            border: 1px solid rgba(0, 255, 255, 0.25);
+            border-radius: 42px;
+            padding: 24px 22px 32px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.8), 0 0 0 2px rgba(0, 255, 255, 0.1) inset, 0 0 30px rgba(0, 180, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nova-icon {
+            font-size: 2.6rem;
+            color: #4afff0;
+            filter: drop-shadow(0 0 8px cyan);
+            animation: subtleFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes subtleFloat {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+            100% { transform: translateY(0); }
+        }
+
+        .title {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #b7f0ff, #6efff0, #a0c0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px #00ffff80;
+        }
+
+        .zalo-badge {
+            background: rgba(0, 100, 255, 0.2);
+            border: 1px solid #0af;
+            border-radius: 60px;
+            padding: 8px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-weight: 500;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 15px #0af3;
+            transition: 0.2s;
+        }
+
+        .zalo-badge i {
+            font-size: 1.8rem;
+            color: #0068ff;
+            filter: drop-shadow(0 0 5px #0af);
+        }
+
+        .zalo-badge a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            background: #0068ff;
+            padding: 4px 14px;
+            border-radius: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.2s;
+            border: 1px solid #7fd6ff;
+        }
+
+        .zalo-badge a:hover {
+            background: #0044cc;
+            transform: scale(1.02);
+            box-shadow: 0 0 20px #0af;
+        }
+
+        /* KEY SECTION */
+        .key-section {
+            background: rgba(0, 20, 40, 0.85);
+            border-radius: 36px;
+            padding: 24px 22px;
+            margin: 15px 0 20px;
+            border: 1px solid #1fa6ff;
+            box-shadow: 0 0 30px #00ccff66;
+            transition: all 0.3s;
+        }
+
+        .datetime-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #b8f2ff;
+            font-size: 1.1rem;
+            background: #00000050;
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin-bottom: 25px;
+            border: 1px solid #2f9eff;
+        }
+
+        .datetime-row i {
+            color: #0ff;
+            width: 25px;
+        }
+
+        .date-box, .time-box {
+            font-weight: 600;
+            letter-spacing: 1px;
+            background: #0a1e2e;
+            padding: 6px 18px;
+            border-radius: 30px;
+            border: 1px solid cyan;
+        }
+
+        /* Key options - 5 loại key có hạn sử dụng */
+        .key-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .key-type-btn {
+            background: rgba(0, 50, 80, 0.7);
+            border: 1px solid #0af;
+            color: #cceeff;
+            padding: 14px 10px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .key-type-btn i {
+            font-size: 1.2rem;
+            color: #0ff;
+        }
+
+        .key-type-btn:hover {
+            background: #0a3a5a;
+            border-color: #fff;
+            box-shadow: 0 0 20px #0ff;
+            transform: translateY(-2px);
+        }
+
+        .key-type-btn.active {
+            background: linear-gradient(145deg, #00a6ff, #004c99);
+            color: white;
+            border-color: white;
+            box-shadow: 0 0 25px #0ff;
+        }
+
+        .key-input-area {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            background: #0f1b27;
+            border-radius: 60px;
+            padding: 5px 5px 5px 20px;
+            border: 1px solid #00ccff;
+            margin-bottom: 15px;
+        }
+
+        .key-input-area input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #e2f0ff;
+            font-size: 1rem;
+            padding: 16px 0;
+            outline: none;
+            letter-spacing: 2px;
+        }
+
+        .key-input-area input::placeholder {
+            color: #6d8faa;
+            letter-spacing: 0px;
+            font-style: italic;
+        }
+
+        /* NÚT UNLOCK Ở GIỮA */
+        .unlock-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: 25px 0 15px;
+        }
+
+        .unlock-btn {
+            background: linear-gradient(145deg, #00ccff, #0066aa);
+            border: none;
+            color: white;
+            font-weight: 800;
+            padding: 18px 50px;
+            border-radius: 60px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 0 30px #0ff;
+            border: 2px solid #aaffff;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .unlock-btn:active {
+            transform: scale(0.95);
+            box-shadow: 0 0 50px #0ff;
+        }
+
+        .unlock-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 0 15px #0ff;
+        }
+
+        .key-hint {
+            color: #7bc5d5;
+            font-size: 0.95rem;
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 30px;
+            background: #001a29;
+            border-left: 5px solid #0af;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .key-hint i {
+            color: #0af;
+            margin-right: 8px;
+        }
+
+        /* MENU CHỨC NĂNG */
+        .features-container {
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            max-height: 0;
+            opacity: 0;
+            margin-top: 0;
+            pointer-events: none;
+        }
+
+        .features-container.show {
+            max-height: 900px;
+            opacity: 1;
+            margin-top: 30px;
+            pointer-events: all;
+        }
+
+        .features-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .feature-item {
+            background: rgba(10, 25, 40, 0.7);
+            border-radius: 50px;
+            padding: 8px 15px 8px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            backdrop-filter: blur(5px);
+            transition: 0.15s;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.5);
+        }
+
+        .feature-item:hover {
+            border-color: #0ff;
+            background: rgba(20, 40, 65, 0.8);
+            box-shadow: 0 0 18px #00ccff66;
+            transform: scale(1.01);
+        }
+
+        .feature-name {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: #efff;
+            font-weight: 500;
+            font-size: 1.15rem;
+        }
+
+        .feature-name i {
+            font-size: 1.5rem;
+            width: 30px;
+            color: #4affe0;
+            filter: drop-shadow(0 0 5px cyan);
+        }
+
+        /* Toggle switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 64px;
+            height: 30px;
+            margin-left: 10px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #1f3f4f;
+            transition: .3s;
+            border-radius: 40px;
+            border: 1px solid #0088aa;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 24px;
+            width: 24px;
+            left: 3px;
+            bottom: 2px;
+            background: linear-gradient(145deg, #b0f0ff, #6dc6ff);
+            transition: .3s;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #0ff;
+        }
+
+        input:checked + .slider {
+            background: #00ccaa;
+            border-color: #ffffff;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(33px);
+            background: #ffffff;
+            box-shadow: 0 0 15px cyan;
+        }
+
+        .lock-message {
+            color: #ffb347;
+            text-align: center;
+            font-size: 1rem;
+            background: #1a0f2e;
+            padding: 12px;
+            border-radius: 60px;
+            border: 1px dashed #ffaa33;
+            margin: 15px 0 0;
+        }
+
+        .footer-note {
+            display: flex;
+            justify-content: space-between;
+            color: #a2c6d9;
+            margin-top: 28px;
+            font-size: 0.9rem;
+            border-top: 1px solid #20a0d0;
+            padding-top: 16px;
+        }
+
+        .footer-note span {
+            color: #9ffffb;
+        }
+
+        .key-success {
+            animation: keyGlow 1s ease;
+        }
+
+        @keyframes keyGlow {
+            0% { box-shadow: 0 0 20px #0ff; }
+            50% { box-shadow: 0 0 60px #0ff, 0 0 90px #0af; }
+            100% { box-shadow: 0 0 20px #0ff; }
+        }
+
+        .expired-message {
+            color: #ff6b6b;
+            text-align: center;
+            font-size: 1rem;
+            background: #2a1a1a;
+            padding: 12px;
+            border-radius: 60px;
+            border: 1px solid #ff3333;
+            margin: 15px 0 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="glass-panel" id="mainPanel">
+        <div class="header">
+            <div class="logo-area">
+                <i class="fas fa-bolt nova-icon"></i>
+                <span class="title">MENU HỖ TRỢ KÉO TÂM BY BENNY</span>
+            </div>
+            <div class="zalo-badge">
+                <i class="fas fa-phone-alt"></i>
+                <a href="https://zalo.me/0344136002" target="_blank"><i class="fas fa-comment-dots"></i> 0344136002</a>
+            </div>
+        </div>
+
+        <!-- PHẦN KEY VỚI HẠN SỬ DỤNG -->
+        <div class="key-section" id="keySystem">
+            <div class="datetime-row">
+                <div><i class="fas fa-calendar-alt"></i> <span id="currentDate">--/--/----</span></div>
+                <div><i class="fas fa-clock"></i> <span id="currentTime">--:--:--</span></div>
+            </div>
+
+            <!-- 5 loại key có hạn sử dụng -->
+            <div class="key-options">
+                <div class="key-type-btn active" id="key7DaysBtn">
+                    <i class="fas fa-calendar-week"></i> KEY SỬ DỤNG ĐƯỢC 1 NGÀY ( 20.000 VNĐ)
+                </div>
+                <div class="key-type-btn" id="key30DaysBtn">
+                    <i class="fas fa-calendar-alt"></i> KEY SỬ DỤNG ĐƯỢC 30 NGÀY ( 70.000 VNĐ)
+                </div>
+                <div class="key-type-btn" id="key90DaysBtn">
+                    <i class="fas fa-calendar-plus"></i> KEY SỬ DỤNG ĐƯỢC 90 NGÀY ( 170.000 VNĐ)
+                </div>
+                <div class="key-type-btn" id="key180DaysBtn">
+                    <i class="fas fa-calendar-check"></i> KEY SỬ DỤNG ĐƯỢC 180 NGÀY ( 270.000 VNĐ)
+                </div>
+                <div class="key-type-btn" id="keyPermanentBtn">
+                    <i class="fas fa-infinity"></i> KEY SỬ DỤNG ĐƯỢC VĨNH VIỄN ( 370.000 VNĐ)
+                </div>
+            </div>
+
+            <!-- Ô nhập key -->
+            <div class="key-input-area">
+                <input type="text" id="licenseKey" placeholder="👉NHẬP KEY VÀO ĐÂY👈" maxlength="30" autocomplete="off">
+            </div>
+
+            <!-- NÚT UNLOCK Ở GIỮA -->
+            <div class="unlock-wrapper">
+                <button class="unlock-btn" id="unlockBtn">
+                    <i class="fas fa-lock-open"></i> KÍCH HOẠT KEY
+                </button>
+            </div>
+
+            <!-- Thông tin key -->
+            <div class="key-hint" id="keyHint">
+                <i class="fas fa-key"></i> HỖ TRỢ KÉO TÂM - BENNY ANDROID
+            </div>
+
+            <!-- Hiển thị thời gian hết hạn -->
+            <div id="expiryInfo" class="lock-message" style="display: none; background: #0a2a1a; border-color: #00ffaa; color: #aaffaa;">
+                <i class="fas fa-clock"></i> <span id="expiryText"></span>
+            </div>
+        </div>
+
+        <!-- MENU CHỨC NĂNG -->
+        <div id="featuresContainer" class="features-container">
+            <div class="features-grid">
+                <!-- AimLock -->
+                <div class="feature-item">
+                    <div class="feature-name"><i class="fas fa-crosshairs"></i> Aimlock</div>
+                    <label class="switch">
+                        <input type="checkbox" class="feature-toggle" id="aimAssistToggle" onchange="aimAssist(this)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <!-- Giảm Độ Trễ -->
+                <div class="feature-item">
+                    <div class="feature-name"><i class="fas fa-wave-square"></i> Giảm Độ Trễ </div>
+                    <label class="switch">
+                        <input type="checkbox" class="feature-toggle" id="fpsUnlockToggle" onchange="fpsUnlock(this)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <!-- Giảm Rung -->
+                <div class="feature-item">
+                    <div class="feature-name"><i class="fas fa-video"></i> Giảm Rung </div>
+                    <label class="switch">
+                        <input type="checkbox" class="feature-toggle" id="dnsBoostToggle" onchange="dnsBoost(this)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <!-- Cảm Ứng Nhạy Bén -->
+                <div class="feature-item">
+                    <div class="feature-name"><i class="fas fa-fingerprint"></i> Cảm Ứng Nhạy Bén</div>
+                    <label class="switch">
+                        <input type="checkbox" class="feature-toggle" id="touchBoostToggle" onchange="touchBoost(this)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <!-- Ghim Mục Tiêu Mượt Mà -->
+                <div class="feature-item">
+                    <div class="feature-name"><i class="fas fa-water"></i> Ghim Mục Tiêu Mượt Mà</div>
+                    <label class="switch">
+                        <input type="checkbox" class="feature-toggle" id="pointerSpeedToggle" onchange="pointerSpeed(this)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <!-- Giảm Độ Rung Lắc -->
+                <div class="feature-item">
+                    <div class="feature-name"><i class="fas fa-grip-lines"></i> Giảm Độ Rung Lắc</div>
+                    <label class="switch">
+                        <input type="checkbox" class="feature-toggle" id="hapticFeedbackToggle" onchange="hapticFeedback(this)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <!-- Tăng Tốc CPU -->
+                <div class="feature-item">
+                    <div class="feature-name"><i class="fas fa-microchip"></i> Tăng Tốc CPU </div>
+                    <label class="switch">
+                        <input type="checkbox" class="feature-toggle" id="cpuTurboToggle2" onchange="cpuTurbo(this)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <!-- Kiểm Soát Nhiệt Độ -->
+                <div class="feature-item">
+                    <div class="feature-name"><i class="fas fa-thermometer-half"></i> Kiểm Soát Nhiệt Độ </div>
+                    <label class="switch">
+                        <input type="checkbox" class="feature-toggle" id="thermalControlToggle" onchange="thermalControl(this)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <!-- HDR+ (Độ Phân Giải Cao) -->
+                <div class="feature-item">
+                    <div class="feature-name"><i class="fas fa-sun"></i> HDR+ (Độ Phân Giải Cao) </div>
+                    <label class="switch">
+                        <input type="checkbox" class="feature-toggle" id="hdrPlusToggle" onchange="hdrPlus(this)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <!-- Cảm Ứng Mượt Mà -->
+                <div class="feature-item">
+                    <div class="feature-name"><i class="fas fa-hand-peace"></i> Cảm Ứng Mượt Mà </div>
+                    <label class="switch">
+                        <input type="checkbox" class="feature-toggle" id="smoothTouchToggle" onchange="smoothTouch(this)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Thông báo trạng thái -->
+            <div id="featureStatus" class="lock-message" style="color: #aaffdd; border-color: #00ffaa;">
+                <i class="fas fa-unlock-alt"></i> Kích Hoạt Hoàn Tất!
+            </div>
+        </div>
+
+        <!-- Thông báo khóa -->
+        <div id="globalLockMessage" class="lock-message">
+            <i class="fas fa-lock"></i> CÓ KEY MỚI MỞ KHOÁ ĐƯỢC,CẦN KEY INBOX
+        </div>
+
+        <!-- Thông báo hết hạn -->
+        <div id="expiredMessage" class="expired-message" style="display: none;">
+            <i class="fas fa-exclamation-triangle"></i> KEY ĐÃ HẾT HẠN! VUI LÒNG LIÊN HỆ SĐT ZALO: 0344136002 ĐỂ MUA THÊM KEY!
+        </div>
+
+        <div class="footer-note">
+            <span><i class="fas-regular fa-copyright"></i> HỖ TRỢ KÉO TÂM BY BENNY ANDROID </span>
+            <span><i class="fas fa-shield-alt"></i> • Key Có Giới Hạn !
+    • Mua Key IB Zalo: 0344136002
+    • Mua Bán File Hỗ Trợ Kéo Tâm Android -Ios Giá Rẻ Chất Lượng Inbox Zalo Nhé!</span>
+        </div>
+    </div>
+
+    <script>
+        // ==================== HÀM H5GG (OFFSET) ====================
+        // Các hàm này được gọi khi toggle switch thay đổi
+        function cpuTurbo(cb) {
+            if (!cb || typeof isKeyValid === 'undefined' || !isKeyValid()) {
+                if (cb) cb.checked = false;
+                return;
+            }
+            if (cb.checked) {
+                try {
+                    if (typeof h5gg !== 'undefined') {
+                        h5gg.clearResults();
+                        h5gg.searchNumber("18014398509481984", "I64", "0x100000000", "0x200000000");
+                        h5gg.editAll("0", "I64");
+                        h5gg.clearResults();
+                        showFeatureStatus('CPU Turbo', 'ON');
+                    } else {
+                        console.log('CPU Turbo: h5gg not available (simulated ON)');
+                        showFeatureStatus('CPU Turbo', 'ON (simulated)');
+                    }
+                } catch (e) {
+                    console.error('CPU Turbo error:', e);
+                }
+            } else {
+                showFeatureStatus('CPU Turbo', 'OFF');
+            }
+        }
+
+        function ramCleaner(cb) {
+            if (!cb || typeof isKeyValid === 'undefined' || !isKeyValid()) {
+                if (cb) cb.checked = false;
+                return;
+            }
+            if (cb.checked) {
+                try {
+                    if (typeof h5gg !== 'undefined') {
+                        h5gg.clearResults();
+                        h5gg.searchNumber("9999", "I32", "0x100000000", "0x200000000");
+                        h5gg.editAll("1", "I32");
+                        h5gg.clearResults();
+                        showFeatureStatus('RAM Cleaner', 'ON');
+                    } else {
+                        console.log('RAM Cleaner: h5gg not available (simulated ON)');
+                        showFeatureStatus('RAM Cleaner', 'ON (simulated)');
+                    }
+                } catch (e) {
+                    console.error('RAM Cleaner error:', e);
+                }
+            } else {
+                showFeatureStatus('RAM Cleaner', 'OFF');
+            }
+        }
+
+        function thermalControl(cb) {
+            if (!cb || typeof isKeyValid === 'undefined' || !isKeyValid()) {
+                if (cb) cb.checked = false;
+                return;
+            }
+            if (cb.checked) {
+                try {
+                    if (typeof h5gg !== 'undefined') {
+                        h5gg.clearResults();
+                        h5gg.searchNumber("60", "I32", "0x100000000", "0x200000000");
+                        h5gg.editAll("30", "I32");
+                        h5gg.clearResults();
+                        showFeatureStatus('Thermal Control', 'ON');
+                    } else {
+                        console.log('Thermal Control: h5gg not available (simulated ON)');
+                        showFeatureStatus('Thermal Control', 'ON (simulated)');
+                    }
+                } catch (e) {
+                    console.error('Thermal Control error:', e);
+                }
+            } else {
+                showFeatureStatus('Thermal Control', 'OFF');
+            }
+        }
+
+        function aimAssist(cb) {
+            if (!cb || typeof isKeyValid === 'undefined' || !isKeyValid()) {
+                if (cb) cb.checked = false;
+                return;
+            }
+            if (cb.checked) {
+                try {
+                    if (typeof h5gg !== 'undefined') {
+                        let rangeStart = '0x100000000', rangeEnd = '0x160000000';
+                        h5gg.clearResults();
+                        h5gg.searchNumber("0.15", "F32", rangeStart, rangeEnd);
+                        h5gg.searchNearby("1.5", "F32", "0x60");
+                        h5gg.searchNumber("1.5", "F32", rangeStart, rangeEnd);
+                        let count = h5gg.getResultsCount();
+                        if (count > 0) {
+                            let results = h5gg.getResults(count.toString(), "0");
+                            for (let i = 0; i < results.length; i++) {
+                                h5gg.setValue(results[i].address, "9999", "F32");
+                            }
+                        }
+                        h5gg.clearResults();
+                        showFeatureStatus('Aim Assist', 'ON');
+                    } else {
+                        console.log('Aim Assist: h5gg not available (simulated ON)');
+                        showFeatureStatus('Aim Assist', 'ON (simulated)');
+                    }
+                } catch (e) {
+                    console.error('Aim Assist error:', e);
+                }
+            } else {
+                showFeatureStatus('Aim Assist', 'OFF');
+            }
+        }
+
+        function fpsUnlock(cb) {
+            if (!cb || typeof isKeyValid === 'undefined' || !isKeyValid()) {
+                if (cb) cb.checked = false;
+                return;
+            }
+            if (cb.checked) {
+                try {
+                    if (typeof h5gg !== 'undefined') {
+                        h5gg.clearResults();
+                        h5gg.searchNumber("30", "I32", "0x100000000", "0x200000000");
+                        h5gg.editAll("90", "I32");
+                        h5gg.clearResults();
+                        showFeatureStatus('FPS Unlock', 'ON');
+                    } else {
+                        console.log('FPS Unlock: h5gg not available (simulated ON)');
+                        showFeatureStatus('FPS Unlock', 'ON (simulated)');
+                    }
+                } catch (e) {
+                    console.error('FPS Unlock error:', e);
+                }
+            } else {
+                showFeatureStatus('FPS Unlock', 'OFF');
+            }
+        }
+
+        function noRecoil(cb) {
+            if (!cb || typeof isKeyValid === 'undefined' || !isKeyValid()) {
+                if (cb) cb.checked = false;
+                return;
+            }
+            if (cb.checked) {
+                try {
+                    if (typeof h5gg !== 'undefined') {
+                        h5gg.clearResults();
+                        h5gg.searchNumber("1016018816", "I32", "0x100000000", "0x200000000");
+                        h5gg.editAll("6018816", "I32");
+                        h5gg.clearResults();
+                        showFeatureStatus('No Recoil', 'ON');
+                    } else {
+                        console.log('No Recoil: h5gg not available (simulated ON)');
+                        showFeatureStatus('No Recoil', 'ON (simulated)');
+                    }
+                } catch (e) {
+                    console.error('No Recoil error:', e);
+                }
+            } else {
+                showFeatureStatus('No Recoil', 'OFF');
+            }
+        }
+
+        function dnsBoost(cb) {
+            if (!cb || typeof isKeyValid === 'undefined' || !isKeyValid()) {
+                if (cb) cb.checked = false;
+                return;
+            }
+            if (cb.checked) {
+                try {
+                    if (typeof h5gg !== 'undefined') {
+                        h5gg.clearResults();
+                        h5gg.searchNumber("150", "I32", "0x100000000", "0x200000000");
+                        h5gg.editAll("30", "I32");
+                        h5gg.clearResults();
+                        showFeatureStatus('DNS Boost', 'ON');
+                    } else {
+                        console.log('DNS Boost: h5gg not available (simulated ON)');
+                        showFeatureStatus('DNS Boost', 'ON (simulated)');
+                    }
+                } catch (e) {
+                    console.error('DNS Boost error:', e);
+                }
+            } else {
+                showFeatureStatus('DNS Boost', 'OFF');
+            }
+        }
+
+        function vpnShield(cb) {
+            if (!cb || typeof isKeyValid === 'undefined' || !isKeyValid()) {
+                if (cb) cb.checked = false;
+                return;
+            }
+            if (cb.checked) {
+                try {
+                    if (typeof h5gg !== 'undefined') {
+                        h5gg.clearResults();
+                        h5gg.searchNumber("5000", "I32", "0x100000000", "0x200000000");
+                        h5gg.editAll("1", "I32");
+                        h5gg.clearResults();
+                        showFeatureStatus('VPN Shield', 'ON');
+                    } else {
+                        console.log('VPN Shield: h5gg not available (simulated ON)');
+                        showFeatureStatus('VPN Shield', 'ON (simulated)');
+                    }
+                } catch (e) {
+                    console.error('VPN Shield error:', e);
+                }
+            } else {
+                showFeatureStatus('VPN Shield', 'OFF');
+            }
+        }
+
+        function packetPrioritize(cb) {
+            if (!cb || typeof isKeyValid === 'undefined' || !isKeyValid()) {
+                if (cb) cb.checked = false;
+                return;
+            }
+            if (cb.checked) {
+                try {
+                    if (typeof h5gg !== 'undefined') {
+                        h5gg.clearResults();
+                        h5gg.searchNumber("2", "F32", "0x100000000", "0x200000000");
+                        h5gg.editAll("50", "F32");
+                        h5gg.clearResults();
+                        showFeatureStatus('Packet Prioritize', 'ON');
+                    } else {
+                        console.log('Packet Prioritize: h5gg not available (simulated ON)');
+                        showFeatureStatus('Packet Prioritize', 'ON (simulated)');
+                    }
+                } catch (e) {
+                    console.error('Packet Prioritize error:', e);
+                }
+            } else {
+                showFeatureStatus('Packet Prioritize', 'OFF');
+            }
+        }
+
+        function hdrPlus(cb) {
+            if (!cb || typeof isKeyValid === 'undefined' || !isKeyValid()) {
+                if (cb) cb.checked = false;
+                return;
+            }
+            if (cb.checked) {
+                try {
+                    if (typeof h5gg !== 'undefined') {
+                        h5gg.clearResults();
+                        h5gg.searchNumber("0", "I32", "0x100000000", "0x200000000");
+                        h5gg.editAll("1", "I32");
+                        h5gg.clearResults();
+                        showFeatureStatus('HDR+', 'ON');
+                    } else {
+                        console.log('HDR+: h5gg not available (simulated ON)');
+                        showFeatureStatus('HDR+', 'ON (simulated)');
+                    }
+                } catch (e) {
+                    console.error('HDR+ error:', e);
+                }
+            } else {
+                showFeatureStatus('HDR+', 'OFF');
+            }
+        }
+
+        function touchBoost(cb) {
+            if (!cb || typeof isKeyValid === 'undefined' || !isKeyValid()) {
+                if (cb) cb.checked = false;
+                return;
+            }
+            if (cb.checked) {
+                try {
+                    if (typeof h5gg !== 'undefined') {
+                        h5gg.clearResults();
+                        h5gg.searchNumber("60", "I32", "0x100000000", "0x200000000");
+                        h5gg.editAll("120", "I32");
+                        h5gg.clearResults();
+                        showFeatureStatus('Touch Boost', 'ON');
+                    } else {
+                        console.log('Touch Boost: h5gg not available (simulated ON)');
+                        showFeatureStatus('Touch Boost', 'ON (simulated)');
+                    }
+                } catch (e) {
+                    console.error('Touch Boost error:', e);
+                }
+            } else {
+                showFeatureStatus('Touch Boost', 'OFF');
+            }
+        }
+
+        function colorEnhance(cb) {
+            if (!cb || typeof isKeyValid === 'undefined' || !isKeyValid()) {
+                if (cb) cb.checked = false;
+                return;
+            }
+            if (cb.checked) {
+                try {
+                    if (typeof h5gg !== 'undefined') {
+                        h5gg.clearResults();
+                        h5gg.searchNumber("1", "F32", "0x100000000", "0x200000000");
+                        h5gg.editAll("10", "F32");
+                        h5gg.clearResults();
+                        showFeatureStatus('Color Enhance', 'ON');
+                    } else {
+                        console.log('Color Enhance: h5gg not available (simulated ON)');
+                        showFeatureStatus('Color Enhance', 'ON (simulated)');
+                    }
+                } catch (e) {
+                    console.error('Color Enhance error:', e);
+                }
+            } else {
+                showFeatureStatus('Color Enhance', 'OFF');
+            }
+        }
+
+        function pointerSpeed(cb) {
+            if (!cb || typeof isKeyValid === 'undefined' || !isKeyValid()) {
+                if (cb) cb.checked = false;
+                return;
+            }
+            if (cb.checked) {
+                try {
+                    if (typeof h5gg !== 'undefined') {
+                        h5gg.clearResults();
+                        h5gg.searchNumber("0", "I32", "0x100000000", "0x200000000");
+                        h5gg.editAll("99", "I32");
+                        h5gg.clearResults();
+                        showFeatureStatus('Pointer Speed', 'ON');
+                    } else {
+                        console.log('Pointer Speed: h5gg not available (simulated ON)');
+                        showFeatureStatus('Pointer Speed', 'ON (simulated)');
+                    }
+                } catch (e) {
+                    console.error('Pointer Speed error:', e);
+                }
+            } else {
+                showFeatureStatus('Pointer Speed', 'OFF');
+            }
+        }
+
+        function hapticFeedback(cb) {
+            if (!cb || typeof isKeyValid === 'undefined' || !isKeyValid()) {
+                if (cb) cb.checked = false;
+                return;
+            }
+            if (cb.checked) {
+                try {
+                    if (typeof h5gg !== 'undefined') {
+                        h5gg.clearResults();
+                        h5gg.searchNumber("1234", "I32", "0x100000000", "0x200000000");
+                        h5gg.editAll("5678", "I32");
+                        h5gg.clearResults();
+                        showFeatureStatus('Haptic Feedback', 'ON');
+                    } else {
+                        console.log('Haptic Feedback: h5gg not available (simulated ON)');
+                        showFeatureStatus('Haptic Feedback', 'ON (simulated)');
+                    }
+                } catch (e) {
+                    console.error('Haptic Feedback error:', e);
+                }
+            } else {
+                showFeatureStatus('Haptic Feedback', 'OFF');
+            }
+        }
+
+        function swipeControl(cb) {
+            if (!cb || typeof isKeyValid === 'undefined' || !isKeyValid()) {
+                if (cb) cb.checked = false;
+                return;
+            }
+            if (cb.checked) {
+                try {
+                    if (typeof h5gg !== 'undefined') {
+                        h5gg.clearResults();
+                        h5gg.searchNumber("3.5", "F32", "0x100000000", "0x200000000");
+                        h5gg.editAll("7.5", "F32");
+                        h5gg.clearResults();
+                        showFeatureStatus('Swipe Control', 'ON');
+                    } else {
+                        console.log('Swipe Control: h5gg not available (simulated ON)');
+                        showFeatureStatus('Swipe Control', 'ON (simulated)');
+                    }
+                } catch (e) {
+                    console.error('Swipe Control error:', e);
+                }
+            } else {
+                showFeatureStatus('Swipe Control', 'OFF');
+            }
+        }
+
+        function smoothTouch(cb) {
+            if (!cb || typeof isKeyValid === 'undefined' || !isKeyValid()) {
+                if (cb) cb.checked = false;
+                return;
+            }
+            if (cb.checked) {
+                try {
+                    if (typeof h5gg !== 'undefined') {
+                        h5gg.clearResults();
+                        h5gg.searchNumber("9999", "I32", "0x100000000", "0x200000000");
+                        h5gg.editAll("1", "I32");
+                        h5gg.clearResults();
+                        showFeatureStatus('Smooth Touch', 'ON');
+                    } else {
+                        console.log('Smooth Touch: h5gg not available (simulated ON)');
+                        showFeatureStatus('Smooth Touch', 'ON (simulated)');
+                    }
+                } catch (e) {
+                    console.error('Smooth Touch error:', e);
+                }
+            } else {
+                showFeatureStatus('Smooth Touch', 'OFF');
+            }
+        }
+
+        function hyperClick(cb) {
+            if (!cb || typeof isKeyValid === 'undefined' || !isKeyValid()) {
+                if (cb) cb.checked = false;
+                return;
+            }
+            if (cb.checked) {
+                try {
+                    if (typeof h5gg !== 'undefined') {
+                        h5gg.clearResults();
+                        h5gg.searchNumber("2", "I32", "0x100000000", "0x200000000");
+                        h5gg.editAll("200", "I32");
+                        h5gg.clearResults();
+                        showFeatureStatus('Hyper Click', 'ON');
+                    } else {
+                        console.log('Hyper Click: h5gg not available (simulated ON)');
+                        showFeatureStatus('Hyper Click', 'ON (simulated)');
+                    }
+                } catch (e) {
+                    console.error('Hyper Click error:', e);
+                }
+            } else {
+                showFeatureStatus('Hyper Click', 'OFF');
+            }
+        }
+
+        function screenGuard(cb) {
+            if (!cb || typeof isKeyValid === 'undefined' || !isKeyValid()) {
+                if (cb) cb.checked = false;
+                return;
+            }
+            if (cb.checked) {
+                try {
+                    if (typeof h5gg !== 'undefined') {
+                        h5gg.clearResults();
+                        h5gg.searchNumber("50", "I32", "0x100000000", "0x200000000");
+                        h5gg.editAll("5", "I32");
+                        h5gg.clearResults();
+                        showFeatureStatus('Screen Guard', 'ON');
+                    } else {
+                        console.log('Screen Guard: h5gg not available (simulated ON)');
+                        showFeatureStatus('Screen Guard', 'ON (simulated)');
+                    }
+                } catch (e) {
+                    console.error('Screen Guard error:', e);
+                }
+            } else {
+                showFeatureStatus('Screen Guard', 'OFF');
+            }
+        }
+
+        // Hàm hiển thị trạng thái tính năng
+        function showFeatureStatus(feature, state) {
+            const statusDiv = document.getElementById('featureStatus');
+            if (statusDiv) {
+                statusDiv.innerHTML = `<i class="fas fa-info-circle"></i> ${feature} → ${state}`;
+                setTimeout(() => {
+                    statusDiv.innerHTML = '<i class="fas fa-unlock-alt"></i> Đã kích hoạt! Bật/tắt tính năng bên trên.';
+                }, 1500);
+            }
+        }
+
+        // ==================== HỆ THỐNG KEY ====================
+        (function() {
+            // Cập nhật đồng hồ và ngày tháng realtime
+            function updateDateTime() {
+                const now = new Date();
+                const day = String(now.getDate()).padStart(2, '0');
+                const month = String(now.getMonth() + 1).padStart(2, '0');
+                const year = now.getFullYear();
+                const hours = String(now.getHours()).padStart(2, '0');
+                const minutes = String(now.getMinutes()).padStart(2, '0');
+                const seconds = String(now.getSeconds()).padStart(2, '0');
+                
+                document.getElementById('currentDate').innerText = `${day}/${month}/${year}`;
+                document.getElementById('currentTime').innerText = `${hours}:${minutes}:${seconds}`;
+                
+                return { day, month, year, hours, minutes };
+            }
+
+            setInterval(updateDateTime, 1000);
+            updateDateTime();
+
+            // ========== KEY CÓ HẠN SỬ DỤNG ==========
+            const KEYS = {
+                'ADR-779f7780_1DAY': { type: '1days', days: 1 },
+                'ADR-3b42baf4_30DAY': { type: '30days', days: 30 },
+                'ADR-12968d65_90DAY': { type: '90days', days: 90 },
+                'ADR-9fbcd01b_180DAY': { type: '180days', days: 180 },
+                'ADR-308e3b33_VINHVIEN': { type: 'permanent', days: Infinity }
+            };
+
+            // Biến lưu thông tin key đã kích hoạt
+            let activatedKey = null;
+            let expiryDate = null;
+            let checkInterval = null;
+
+            // Các phần tử DOM
+            const featuresContainer = document.getElementById('featuresContainer');
+            const globalLockMsg = document.getElementById('globalLockMessage');
+            const expiredMessage = document.getElementById('expiredMessage');
+            const unlockBtn = document.getElementById('unlockBtn');
+            const keyInput = document.getElementById('licenseKey');
+            const keyHint = document.getElementById('keyHint');
+            const keySection = document.getElementById('keySystem');
+            const expiryInfo = document.getElementById('expiryInfo');
+            const expiryText = document.getElementById('expiryText');
+            
+            // Các nút chọn loại key
+            const key7DaysBtn = document.getElementById('key7DaysBtn');
+            const key30DaysBtn = document.getElementById('key30DaysBtn');
+            const key90DaysBtn = document.getElementById('key90DaysBtn');
+            const key180DaysBtn = document.getElementById('key180DaysBtn');
+            const keyPermanentBtn = document.getElementById('keyPermanentBtn');
+            
+            // Xử lý chọn loại key (chỉ thay đổi UI)
+            key7DaysBtn.addEventListener('click', function() {
+                [key7DaysBtn, key30DaysBtn, key90DaysBtn, key180DaysBtn, keyPermanentBtn].forEach(btn => btn.classList.remove('active'));
+                key7DaysBtn.classList.add('active');
+                keyInput.placeholder = '🔐 Nhập key 1 ngày...';
+            });
+
+            key30DaysBtn.addEventListener('click', function() {
+                [key7DaysBtn, key30DaysBtn, key90DaysBtn, key180DaysBtn, keyPermanentBtn].forEach(btn => btn.classList.remove('active'));
+                key30DaysBtn.classList.add('active');
+                keyInput.placeholder = '🔐 Nhập key 30 ngày...';
+            });
+
+            key90DaysBtn.addEventListener('click', function() {
+                [key7DaysBtn, key30DaysBtn, key90DaysBtn, key180DaysBtn, keyPermanentBtn].forEach(btn => btn.classList.remove('active'));
+                key90DaysBtn.classList.add('active');
+                keyInput.placeholder = '🔐 Nhập key 90 ngày...';
+            });
+
+            key180DaysBtn.addEventListener('click', function() {
+                [key7DaysBtn, key30DaysBtn, key90DaysBtn, key180DaysBtn, keyPermanentBtn].forEach(btn => btn.classList.remove('active'));
+                key180DaysBtn.classList.add('active');
+                keyInput.placeholder = '🔐 Nhập key 180 ngày...';
+            });
+
+            keyPermanentBtn.addEventListener('click', function() {
+                [key7DaysBtn, key30DaysBtn, key90DaysBtn, key180DaysBtn, keyPermanentBtn].forEach(btn => btn.classList.remove('active'));
+                keyPermanentBtn.classList.add('active');
+                keyInput.placeholder = '🔐 Nhập key vĩnh viễn...';
+            });
+
+            // Kiểm tra key hợp lệ
+            function isValidKey(key) {
+                return KEYS.hasOwnProperty(key);
+            }
+
+            // Tính ngày hết hạn
+            function calculateExpiry(key, activationTime) {
+                const keyInfo = KEYS[key];
+                if (keyInfo.days === Infinity) return null; // Vĩnh viễn
+                
+                const expiry = new Date(activationTime);
+                expiry.setDate(expiry.getDate() + keyInfo.days);
+                return expiry;
+            }
+
+            // Định dạng ngày tháng
+            function formatDate(date) {
+                if (!date) return 'Không giới hạn';
+                const d = String(date.getDate()).padStart(2, '0');
+                const m = String(date.getMonth() + 1).padStart(2, '0');
+                const y = date.getFullYear();
+                const h = String(date.getHours()).padStart(2, '0');
+                const min = String(date.getMinutes()).padStart(2, '0');
+                return `${d}/${m}/${y} ${h}:${min}`;
+            }
+
+            // Kiểm tra key còn hạn không - hàm global để các hàm toggle có thể dùng
+            window.isKeyValid = function() {
+                if (!activatedKey) return false;
+                if (!expiryDate) return true; // Vĩnh viễn
+                const now = new Date();
+                return now < expiryDate;
+            };
+
+            // Cập nhật UI dựa trên trạng thái hết hạn
+            function updateExpiryStatus() {
+                if (!activatedKey) return;
+
+                if (window.isKeyValid()) {
+                    // Key còn hạn
+                    featuresContainer.classList.add('show');
+                    globalLockMsg.style.display = 'none';
+                    expiredMessage.style.display = 'none';
+                    
+                    if (expiryDate) {
+                        expiryInfo.style.display = 'block';
+                        expiryText.innerText = `Hạn sử dụng: ${formatDate(expiryDate)}`;
+                    } else {
+                        expiryInfo.style.display = 'block';
+                        expiryText.innerText = 'Vĩnh viễn (không giới hạn)';
+                    }
+                } else {
+                    // Key hết hạn
+                    featuresContainer.classList.remove('show');
+                    globalLockMsg.style.display = 'none';
+                    expiredMessage.style.display = 'block';
+                    expiryInfo.style.display = 'none';
+                    
+                    // Vô hiệu hóa mọi thứ
+                    unlockBtn.disabled = true;
+                    keyInput.disabled = true;
+                    
+                    // Tắt tất cả toggle
+                    document.querySelectorAll('.feature-toggle').forEach(toggle => {
+                        toggle.checked = false;
+                    });
+                }
+            }
+
+            // Hàm mở menu
+            function unlockMenu(key) {
+                const now = new Date();
+                activatedKey = key;
+                expiryDate = calculateExpiry(key, now);
+                
+                keySection.classList.add('key-success');
+                setTimeout(() => keySection.classList.remove('key-success'), 1000);
+                
+                // Cập nhật UI
+                updateExpiryStatus();
+                
+                // Thông báo thành công
+                const keyInfo = KEYS[key];
+                let typeText = '';
+                if (keyInfo.days === 1) typeText = 'KEY 1 NGÀY';
+                else if (keyInfo.days === 30) typeText = 'KEY 30 NGÀY';
+                else if (keyInfo.days === 90) typeText = 'KEY 90 NGÀY';
+                else if (keyInfo.days === 180) typeText = 'KEY 180 NGÀY';
+                else typeText = 'KEY VĨNH VIỄN';
+                
+                keyHint.innerHTML = `<i class="fas fa-check-circle" style="color:#aaffaa;"></i> KEY ${typeText} HỢP LỆ! KÍCH HOẠT HOÀN TẤT.`;
+                keyHint.style.borderLeftColor = '#00ffaa';
+                
+                // Vô hiệu hóa nút unlock và input
+                unlockBtn.disabled = true;
+                keyInput.disabled = true;
+                unlockBtn.style.opacity = '0.6';
+                keyInput.style.opacity = '0.8';
+                
+                // Vô hiệu hóa các nút chọn loại key
+                [key7DaysBtn, key30DaysBtn, key90DaysBtn, key180DaysBtn, keyPermanentBtn].forEach(btn => {
+                    btn.style.pointerEvents = 'none';
+                    btn.style.opacity = '0.6';
+                });
+
+                // Thiết lập kiểm tra hết hạn mỗi phút
+                if (checkInterval) clearInterval(checkInterval);
+                checkInterval = setInterval(updateExpiryStatus, 60000); // Kiểm tra mỗi phút
+            }
+
+            // Xử lý nút mở khóa
+            unlockBtn.addEventListener('click', function() {
+                const enteredKey = keyInput.value.trim();
+                
+                if (isValidKey(enteredKey)) {
+                    unlockMenu(enteredKey);
+                } else {
+                    // Key sai
+                    keyInput.style.border = '2px solid #ff5555';
+                    
+                    keyHint.innerHTML = `<i class="fas fa-exclamation-triangle" style="color:orange;"></i> KEY KHÔNG HỢP LỆ! VUI LÒNG LIÊN HỆ BENNY ĐỂ NHẬN KEY.`;
+                    keyHint.style.borderLeftColor = 'red';
+                    
+                    // Lắc input
+                    keyInput.style.transform = 'translateX(3px)';
+                    setTimeout(() => keyInput.style.transform = '', 100);
+                    setTimeout(() => keyInput.style.transform = 'translateX(-3px)', 120);
+                    setTimeout(() => keyInput.style.transform = '', 240);
+                }
+            });
+
+            // Enter để kích hoạt
+            keyInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    unlockBtn.click();
+                }
+            });
+
+            // Khởi tạo
+            featuresContainer.classList.remove('show');
+            globalLockMsg.style.display = 'block';
+            expiredMessage.style.display = 'none';
+            expiryInfo.style.display = 'none';
+            
+            // Mặc định chọn key 1 ngày
+            key7DaysBtn.classList.add('active');
+            
+            // Log để debug
+            console.log('=== KEY CÓ HẠN SỬ DỤNG ===');
+            console.log('KEY 1 NGÀY: ADR-779f7780_1DAY');
+            console.log('KEY 30 NGÀY: ADR-3b42baf4_30DAY');
+            console.log('KEY 90 NGÀY: ADR-12968d65_90DAY');
+            console.log('KEY 180 NGÀY: ADR-9fbcd01b_180DAY');
+            console.log('KEY VĨNH VIỄN: ADR-308e3b33_VINHVIEN');
+            console.log('===========================');
+        })();
+    </script>
+</body>
+</html>
